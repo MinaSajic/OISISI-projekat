@@ -1,0 +1,204 @@
+﻿<Window x:Class="SajamKnjiga.GUI.View.IzmeniPosetioca"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Izmena posetioca"
+        Height="680"
+        Width="600"
+        WindowStartupLocation="CenterOwner">
+
+    <DockPanel Margin="15">
+
+        <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,15,0,0">
+
+            <Button x:Name="PotvrdiDugme"
+                    Content="Potvrdi"
+                    Width="100"
+                    Height="30"
+                    Margin="5"
+                    IsEnabled="False"
+                    Click="Potvrdi_Click"/>
+
+            <Button Content="Odustani"
+                    Width="100"
+                    Height="30"
+                    Margin="5"
+                    IsCancel="True"/>
+
+        </StackPanel>
+
+        <TabControl>
+
+            <!-- INFORMACIJE -->
+
+            <TabItem Header="Informacije">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                    <StackPanel Margin="10">
+
+                        <Label Content="Ime:"/>
+                        <TextBox Text="{Binding Posetilac.Ime,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="Prezime:"/>
+                        <TextBox Text="{Binding Posetilac.Prezime,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="Datum rođenja:"/>
+                        <DatePicker
+                            SelectedDate="{Binding Posetilac.DatumRodjenja,
+                                           UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="Ulica:"/>
+                        <TextBox Text="{Binding Posetilac.Ulica,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="Broj:"/>
+                        <TextBox Text="{Binding Posetilac.Broj,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="Grad:"/>
+                        <TextBox Text="{Binding Posetilac.Grad,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="Država:"/>
+                        <TextBox Text="{Binding Posetilac.Drzava,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="Kontakt telefon:"/>
+                        <TextBox Text="{Binding Posetilac.KontaktTelefon,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="E-mail:"/>
+                        <TextBox Text="{Binding Posetilac.Email,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="Broj članske karte:"/>
+                        <TextBox Text="{Binding Posetilac.BrojClanskeKarte}"
+                                 IsReadOnly="True"/>
+
+                        <Label Content="Trenutna godina članstva:"/>
+                        <TextBox Text="{Binding Posetilac.TrenutnaGodinaClanstva,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Content="Status:"/>
+                        <ComboBox ItemsSource="{Binding Statusi}"
+                                  SelectedItem="{Binding Posetilac.Status}"/>
+
+                        <Label Content="Prosečna ocena recenzija:"/>
+                        <TextBox
+                            Text="{Binding Posetilac.ProsecnaOcenaRecenzija}"
+                            IsReadOnly="True"/>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+            </TabItem>
+
+            <!-- KUPLJENE KNJIGE -->
+
+            <TabItem Header="Kupljene">
+
+                <DataGrid ItemsSource="{Binding KupljeneKnjige}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn
+                            Header="ISBN"
+                            Binding="{Binding ISBN}"/>
+
+                        <DataGridTextColumn
+                            Header="Naziv"
+                            Binding="{Binding NazivKnjige}"
+                            Width="*"/>
+
+                        <DataGridTextColumn
+                            Header="Cena"
+                            Binding="{Binding Cena}"/>
+
+                        <DataGridTextColumn
+                            Header="Datum kupovine"
+                            Binding="{Binding DatumKupovine,
+                                      StringFormat=dd.MM.yyyy.}"/>
+
+                        <DataGridTextColumn
+                            Header="Ocena"
+                            Binding="{Binding Ocena}"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </TabItem>
+
+            <!-- LISTA ZELJA -->
+
+            <TabItem Header="Želje">
+
+                <DockPanel>
+
+                    <StackPanel DockPanel.Dock="Top"
+                                Orientation="Horizontal">
+
+                        <Button Content="Dodaj"
+                                Width="100"
+                                Height="30"
+                                Margin="5"
+                                Click="DodajZelju_Click"/>
+
+                        <Button Content="Ukloni"
+                                Width="100"
+                                Height="30"
+                                Margin="5"
+                                Click="UkloniZelju_Click"/>
+
+                        <Button Content="Kupovina"
+                                Width="100"
+                                Height="30"
+                                Margin="5"
+                                Click="Kupovina_Click"/>
+
+                    </StackPanel>
+
+                    <DataGrid ItemsSource="{Binding ListaZelja}"
+                              SelectedItem="{Binding IzabranaZelja}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              SelectionMode="Single">
+
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn
+                                Header="ISBN"
+                                Binding="{Binding ISBN}"/>
+
+                            <DataGridTextColumn
+                                Header="Naziv"
+                                Binding="{Binding Naziv}"
+                                Width="*"/>
+
+                            <DataGridTextColumn
+                                Header="Cena"
+                                Binding="{Binding Cena}"/>
+
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                </DockPanel>
+
+            </TabItem>
+
+        </TabControl>
+
+    </DockPanel>
+
+</Window>

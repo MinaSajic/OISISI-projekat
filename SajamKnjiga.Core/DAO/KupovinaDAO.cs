@@ -112,7 +112,21 @@ namespace SajamKnjiga.Core.DAO
             KupovinaSubject.NotifyObservers();
         }
 
+        internal bool ObrisiKupovinePosetioca(string brojClanskeKarte)
+        {
+            int brojObrisanih = kupovine.RemoveAll(
+                k => k.Posetilac.BrojClanskeKarte == brojClanskeKarte);
 
-       
+            if (brojObrisanih == 0)
+            {
+                return false;
+            }
+
+            storage.Save(kupovine);
+
+            return true;
+        }
+
+
     }
 }

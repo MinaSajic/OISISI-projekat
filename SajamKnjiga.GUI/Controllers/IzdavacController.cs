@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using SajamKnjiga.Core.DAO;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Services;
@@ -10,10 +11,14 @@ namespace SajamKnjiga.GUI.Controllers
     public class IzdavacController
     {
         private readonly IzdavacService izdavacService;
+        private readonly AutorService autorService;
+        private readonly KnjigaService knjigaService;
 
         public IzdavacController(PovezivanjeEntiteta povezivanje)
         {
             izdavacService = povezivanje.IzdavaciServis;
+            autorService = povezivanje.AutoriServis;
+            knjigaService = povezivanje.KnjigeServis;
         }
 
         public List<Izdavac> DobaviSveIzdavace()
@@ -26,6 +31,18 @@ namespace SajamKnjiga.GUI.Controllers
             return izdavacService.DobaviIzdavaca(sifra);
         }
 
+        public bool PostojiLiIzdavac(int sifra)
+        {
+            return izdavacService.PostojiLiIzdavac(sifra);
+        }
+
+        public List<Autor> DobaviKandidateZaSefa()
+        {
+            return autorService.DobaviSveAutore()
+                .Where(a => a.GodineIskustva >= 5)
+                .ToList();
+        }
+
         public void DodajIzdavaca(Izdavac izdavac)
         {
             izdavacService.DodajIzdavaca(izdavac);
@@ -34,6 +51,29 @@ namespace SajamKnjiga.GUI.Controllers
         public void IzmeniIzdavaca(Izdavac izdavac)
         {
             izdavacService.IzmeniIzdavaca(izdavac);
+        }
+
+        public bool ImaPovezaneKnjige(int sifra)
+        {
+            return knjigaService.DobaviSveKnjige()
+                .Any(k => k.SifraIzdavaca == sifra);
+        }
+
+        public bool ObrisiIzdavaca(int sifra)
+        {
+            if (!izdavacService.PostojiLiIzdavac(sifra))
+            {
+                return false;
+            }
+
+            if (ImaPovezaneKnjige(sifra))
+            {
+                return false;
+            }
+
+            izdavacService.ObrisiIzdavaca(sifra);
+
+            return true;
         }
 
         public void Subscribe(IObserver observer)

@@ -11,9 +11,15 @@ namespace SajamKnjiga.GUI.Controllers
     {
         private readonly KupovinaService kupovinaService;
 
+        private readonly EvidencijaKupovineService
+            evidencijaKupovineService;
+
         public KupovinaController(PovezivanjeEntiteta povezivanje)
         {
             kupovinaService = povezivanje.KupovineServis;
+
+            evidencijaKupovineService =
+                new EvidencijaKupovineService(povezivanje);
         }
 
         public List<Kupovina> DobaviSveKupovine()
@@ -21,7 +27,8 @@ namespace SajamKnjiga.GUI.Controllers
             return kupovinaService.DobaviSveKupovine();
         }
 
-        public Kupovina DobaviKupovinu(string brojClanskeKarte, string isbn)
+        public Kupovina DobaviKupovinu(
+            string brojClanskeKarte, string isbn)
         {
             return kupovinaService.DobaviKupovinu(
                 brojClanskeKarte, isbn);
@@ -29,7 +36,8 @@ namespace SajamKnjiga.GUI.Controllers
 
         public bool DodajKupovinu(Kupovina kupovina)
         {
-            return kupovinaService.DodavanjeKupovine(kupovina);
+            return evidencijaKupovineService
+                .EvidentirajKupovinu(kupovina);
         }
 
         public bool IzmeniKupovinu(Kupovina kupovina)
