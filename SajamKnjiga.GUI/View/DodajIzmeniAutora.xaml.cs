@@ -41,6 +41,7 @@ namespace SajamKnjiga.GUI.View
             autorController = controller;
             originalniAutor = postojeciAutor;
             Autor = new AutorDTO(postojeciAutor);
+            IskustvoPolje.Text = Autor.GodineIskustva.ToString();
             izmena = true;
 
             Title = "Izmena autora";
@@ -87,8 +88,26 @@ namespace SajamKnjiga.GUI.View
                 && MailAddress.TryCreate(Autor.Email, out _)
 
                 && ValidnoPolje(Autor.LK)
-                && Autor.GodineIskustva >= 0
-                && Autor.GodineIskustva <= 100;
+                && int.TryParse(IskustvoPolje.Text, out int iskustvo)
+                && iskustvo >= 0
+                && iskustvo <= 100;
+        }
+
+        private void IskustvoPolje_TextChanged(
+            object sender,
+            System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (Autor == null || PotvrdiDugme == null)
+                return;
+
+            if (int.TryParse(IskustvoPolje.Text, out int iskustvo)
+                && iskustvo >= 0
+                && iskustvo <= 100)
+            {
+                Autor.GodineIskustva = iskustvo;
+            }
+
+            PotvrdiDugme.IsEnabled = ValidanUnos();
         }
 
         private void Potvrdi_Click(

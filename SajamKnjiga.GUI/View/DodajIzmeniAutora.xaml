@@ -75,8 +75,8 @@
                          UpdateSourceTrigger=PropertyChanged}"/>
 
                 <Label Content="Godine iskustva:"/>
-                <TextBox Text="{Binding Autor.GodineIskustva,
-                         UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox x:Name="IskustvoPolje"
+                        TextChanged="IskustvoPolje_TextChanged"/>
 
             </StackPanel>
         </ScrollViewer>
