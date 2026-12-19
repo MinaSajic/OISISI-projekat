@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.Services
 {
@@ -71,6 +72,14 @@ namespace SajamKnjiga.Core.Services
             knjigaDAO.IzmeniKnjigu(knjiga);
             return true;
         }
-    }
+        public void Subscribe(IObserver observer)
+        {
+            knjigaDAO.KnjigaSubject.Subscribe(observer);
+        }
 
+        public void Unsubscribe(IObserver observer)
+        {
+            knjigaDAO.KnjigaSubject.Unsubscribe(observer);
+        }
+    }
 }
