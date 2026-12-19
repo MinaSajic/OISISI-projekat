@@ -20,7 +20,7 @@
                     </MenuItem.Icon>
                 </MenuItem>
 
-                <MenuItem Header="Save" IsEnabled="False">
+                <MenuItem Header="Save" Click="Sacuvaj_Click">
                     <MenuItem.Icon>
                         <TextBlock Text="💾"/>
                     </MenuItem.Icon>
@@ -42,7 +42,7 @@
                               Click="OtvoriAutore_Click"/>
 
                     <MenuItem Header="Izdavači"
-                              IsEnabled="False"/>
+                              Click="OtvoriIzdavace_Click"/>
 
                 </MenuItem>
 
@@ -59,13 +59,13 @@
 
             <MenuItem Header="Edit">
 
-                <MenuItem Header="Edit" IsEnabled="False">
+                <MenuItem Header="Edit" Click="Izmeni_Click">
                     <MenuItem.Icon>
                         <TextBlock Text="✎"/>
                     </MenuItem.Icon>
                 </MenuItem>
 
-                <MenuItem Header="Delete" IsEnabled="False">
+                <MenuItem Header="Delete" Click="Obrisi_Click">
                     <MenuItem.Icon>
                         <TextBlock Text="🗑"/>
                     </MenuItem.Icon>
@@ -104,9 +104,9 @@
 
                 <Button x:Name="IzmeniDugme"
                         ToolTip="Izmena izabranog entiteta"
-                        IsEnabled="False"
+                        Click="Izmeni_Click"
                         Width="35"
-                        Height="30">
+                        Height="30">        
 
                     <TextBlock Text="✎" FontSize="20"/>
 
@@ -114,9 +114,9 @@
 
                 <Button x:Name="ObrisiDugme"
                         ToolTip="Brisanje izabranog entiteta"
-                        IsEnabled="False"
+                        Click="Obrisi_Click"
                         Width="35"
-                        Height="30">
+                        Height="30">            
 
                     <TextBlock Text="🗑" FontSize="18"/>
 
@@ -131,7 +131,7 @@
 
                 <Button x:Name="PretraziDugme"
                         ToolTip="Pretraga"
-                        IsEnabled="False"
+                        Click="Pretrazi_Click"
                         Width="35"
                         Height="30">
 
@@ -223,13 +223,149 @@
             <!-- AUTORI -->
 
             <TabItem Header="Autori">
+                <DockPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,8">
+
+                        <Button x:Name="PrethodnaAutor"
+                    Content="Prethodna"
+                    Width="90"
+                    Margin="5"
+                    Click="PrethodnaAutor_Click"
+                    IsEnabled="False"/>
+
+                        <TextBlock x:Name="StranaAutor"
+                       Text="Strana 1 / 1"
+                       VerticalAlignment="Center"
+                       Margin="10,0"/>
+
+                        <Button x:Name="SledecaAutor"
+                    Content="Sledeća"
+                    Width="90"
+                    Margin="5"
+                    Click="SledecaAutor_Click"
+                    IsEnabled="False"/>
+
+                    </StackPanel>
+
+                    <!-- TABELA AUTORA -->
+
+                    <DataGrid x:Name="AutoriGrid"
+                  ItemsSource="{Binding Autori}"
+                  SelectedItem="{Binding IzabraniAutor, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  CanUserSortColumns="True"
+                  Sorting="AutoriGrid_Sorting">
+
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn Header="Ime"
+                                    Binding="{Binding Ime}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Prezime"
+                                    Binding="{Binding Prezime}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Broj LK"
+                                    Binding="{Binding LK}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Datum rođenja"
+                                    Binding="{Binding DatumRodjenja,
+                                              StringFormat=dd.MM.yyyy.}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="E-mail"
+                                    Binding="{Binding Email}"
+                                    Width="2*"/>
+
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                </DockPanel>
             </TabItem>
 
             <!-- KNJIGE -->
 
             <TabItem Header="Knjige">
-            </TabItem>
+                <DockPanel>
 
+                    <!-- PAGINACIJA KNJIGA -->
+
+                    <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,8">
+
+                        <Button x:Name="PrethodnaKnjiga"
+                    Content="Prethodna"
+                    Width="90"
+                    Margin="5"
+                    Click="PrethodnaKnjiga_Click"
+                    IsEnabled="False"/>
+
+                        <TextBlock x:Name="StranaKnjiga"
+                       Text="Strana 1 / 1"
+                       VerticalAlignment="Center"
+                       Margin="10,0"/>
+
+                        <Button x:Name="SledecaKnjiga"
+                    Content="Sledeća"
+                    Width="90"
+                    Margin="5"
+                    Click="SledecaKnjiga_Click"
+                    IsEnabled="False"/>
+
+                    </StackPanel>
+
+                    <!-- TABELA KNJIGA -->
+
+                    <DataGrid x:Name="KnjigeGrid"
+                  ItemsSource="{Binding Knjige}"
+                  SelectedItem="{Binding IzabranaKnjiga, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  CanUserSortColumns="True"
+                  Sorting="KnjigeGrid_Sorting">
+
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn Header="ISBN"
+                                    Binding="{Binding ISBN}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Naziv"
+                                    Binding="{Binding Naziv}"
+                                    Width="2*"/>
+
+                            <DataGridTextColumn Header="Cena"
+                                    Binding="{Binding Cena}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Godina izdanja"
+                                    Binding="{Binding GodinaIzdanja}"
+                                    Width="*"/>
+
+                            <DataGridTextColumn Header="Žanr"
+                                    Binding="{Binding Zanr}"
+                                    Width="*"/>
+
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                </DockPanel>
+            </TabItem>
         </TabControl>
 
     </DockPanel>
