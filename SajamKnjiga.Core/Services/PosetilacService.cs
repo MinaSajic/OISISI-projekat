@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.Services
 {
@@ -67,6 +68,16 @@ namespace SajamKnjiga.Core.Services
             }
             posetilacDAO.IzmeniPosetioca(posetilac);
             return true;
+        }
+
+        public void Subscribe(IObserver observer)
+        {
+            posetilacDAO.PosetilacSubject.Subscribe(observer);
+        }
+
+        public void Unsubscribe(IObserver observer)
+        {
+            posetilacDAO.PosetilacSubject.Unsubscribe(observer);
         }
     }
 }

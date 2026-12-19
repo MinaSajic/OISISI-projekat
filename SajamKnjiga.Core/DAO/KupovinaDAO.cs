@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.DAO
 {
@@ -13,6 +14,8 @@ namespace SajamKnjiga.Core.DAO
         private List<Kupovina> kupovine;
 
         private Storage<Kupovina> storage;
+
+        public Subject KupovinaSubject;
 
         private int NadjiPoziciju(string brojClanskeKarte, string isbn)
         {
@@ -32,6 +35,9 @@ namespace SajamKnjiga.Core.DAO
             storage = new Storage<Kupovina>("Kupovine.txt");
 
             kupovine = storage.Load();
+
+            KupovinaSubject = new Subject();
+
         }
 
 
@@ -69,6 +75,8 @@ namespace SajamKnjiga.Core.DAO
         {
             kupovine.Add(kupovina);
             storage.Save(kupovine);
+
+            KupovinaSubject.NotifyObservers();
         }
 
         internal void IzmenaKupovine(Kupovina kupovina)
@@ -85,6 +93,8 @@ namespace SajamKnjiga.Core.DAO
             original.Komentar = kupovina.Komentar;
 
             storage.Save(kupovine);
+
+            KupovinaSubject.NotifyObservers();
         }
 
         internal void BrisanjeKupovine(string brojClanskeKarte,string isbn)
@@ -98,6 +108,8 @@ namespace SajamKnjiga.Core.DAO
 
             kupovine.RemoveAt(pozicija);
             storage.Save(kupovine);
+
+            KupovinaSubject.NotifyObservers();
         }
 
 

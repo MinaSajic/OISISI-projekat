@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using SajamKnjiga.Core.DAO;
 using SajamKnjiga.Core.Models;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.Services
 {
@@ -65,6 +66,16 @@ namespace SajamKnjiga.Core.Services
             }
 
             izdavacDAO.IzmeniIzdavaca(izdavac);
+        }
+
+        public void Subscribe(IObserver observer)
+        {
+            izdavacDAO.IzdavacSubject.Subscribe(observer);
+        }
+
+        public void Unsubscribe(IObserver observer)
+        {
+            izdavacDAO.IzdavacSubject.Unsubscribe(observer);
         }
     }
 }

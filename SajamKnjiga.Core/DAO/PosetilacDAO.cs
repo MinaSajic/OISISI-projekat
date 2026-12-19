@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.DAO
 {
@@ -12,6 +13,8 @@ namespace SajamKnjiga.Core.DAO
     {
         private List<Posetilac> posetioci;
         private Storage<Posetilac> storage;
+
+        public Subject PosetilacSubject;
 
         private int NadjiPozicijuPosetioca(string brojClanskeKarte)
         {
@@ -32,6 +35,8 @@ namespace SajamKnjiga.Core.DAO
             storage = new Storage<Posetilac>("Posetioci.txt");
 
             posetioci = storage.Load();
+
+            PosetilacSubject = new Subject();
         }
 
         public void SacuvajPosetioce()
@@ -74,6 +79,8 @@ namespace SajamKnjiga.Core.DAO
             
             posetioci.Add(posetilac);
             storage.Save(posetioci);
+
+            PosetilacSubject.NotifyObservers();
         }
 
         internal void IzbrisiPosetioca(string brojClanskeKarte)
@@ -87,6 +94,9 @@ namespace SajamKnjiga.Core.DAO
             }
             posetioci.RemoveAt(pozicija);
             storage.Save(posetioci);
+
+
+            PosetilacSubject.NotifyObservers();
         }
 
         internal void IzmeniPosetioca(Posetilac posetilac)
@@ -110,7 +120,11 @@ namespace SajamKnjiga.Core.DAO
             original.ProsecnaOcenaRecenzija = posetilac.ProsecnaOcenaRecenzija;
 
             storage.Save(posetioci);
+
+            PosetilacSubject.NotifyObservers();
         }
+
+
 
 
 

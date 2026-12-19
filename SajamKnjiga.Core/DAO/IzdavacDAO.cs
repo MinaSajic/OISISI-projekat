@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Storage;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.DAO
 {
@@ -13,10 +14,14 @@ namespace SajamKnjiga.Core.DAO
         private List<Izdavac> izdavaci;
         private Storage<Izdavac> storage;
 
+        public Subject IzdavacSubject;
+
         public IzdavacDAO()
         {
             storage = new Storage<Izdavac>("Izdavaci.txt");
             izdavaci = storage.Load();
+
+            IzdavacSubject = new Subject();
         }
 
         public List<Izdavac> DobaviSveIzdavace()
@@ -41,6 +46,8 @@ namespace SajamKnjiga.Core.DAO
         {
             izdavaci.Add(izdavac);
             storage.Save(izdavaci);
+
+            IzdavacSubject.NotifyObservers();
         }
 
         internal void ObrisiIzdavaca(int sifra)
@@ -54,6 +61,8 @@ namespace SajamKnjiga.Core.DAO
 
             izdavaci.Remove(izdavac);
             storage.Save(izdavaci);
+
+            IzdavacSubject.NotifyObservers();
         }
 
         internal void IzmeniIzdavaca(Izdavac izdavac)
@@ -69,6 +78,8 @@ namespace SajamKnjiga.Core.DAO
             izdavaci[pozicija] = izdavac;
 
             storage.Save(izdavaci);
+
+            IzdavacSubject.NotifyObservers();
         }
     }
 }
