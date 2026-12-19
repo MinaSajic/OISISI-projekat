@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using SajamKnjiga.Core.DAO;
 using SajamKnjiga.Core.Models;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.Services
 {
@@ -25,7 +26,7 @@ namespace SajamKnjiga.Core.Services
         public List<Autor> DobaviSveAutore()
         {
             return autorDAO.DobaviSveAutore();
-        } 
+        }
 
         public Autor DobaviAutora(string lk)
         {
@@ -34,12 +35,12 @@ namespace SajamKnjiga.Core.Services
 
         public bool PostojiLiAutor(string lk)
         {
-            return autorDAO.DobaviAutora(lk) != null; 
+            return autorDAO.DobaviAutora(lk) != null;
         }
 
         public void DodajAutora(Autor autor)
-        { 
-            if(PostojiLiAutor(autor.LK))
+        {
+            if (PostojiLiAutor(autor.LK))
             {
                 return;
             }
@@ -49,7 +50,7 @@ namespace SajamKnjiga.Core.Services
 
         public void ObrisiAutora(string lk)
         {
-            if(!PostojiLiAutor(lk))
+            if (!PostojiLiAutor(lk))
             {
                 return;
             }
@@ -59,13 +60,21 @@ namespace SajamKnjiga.Core.Services
 
         public void IzmeniAutora(Autor autor)
         {
-            if(!PostojiLiAutor(autor.LK))
+            if (!PostojiLiAutor(autor.LK))
             {
                 return;
             }
 
             autorDAO.IzmeniAutora(autor);
         }
+        public void Subscribe(IObserver observer)
+            {
+                autorDAO.AutorSubject.Subscribe(observer);
+            }
 
+        public void Unsubscribe(IObserver observer)
+        {
+            autorDAO.AutorSubject.Unsubscribe(observer);
+        }
     }
 }

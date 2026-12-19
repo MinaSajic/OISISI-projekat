@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using SajamKnjiga.Core.Models;
 using SajamKnjiga.Core.Storage;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.DAO
 {
@@ -13,6 +14,7 @@ namespace SajamKnjiga.Core.DAO
         private List<Autor> autori;
 
         private Storage<Autor> storage;
+        public Subject AutorSubject = new Subject();
 
         public AutorDAO()
         {
@@ -42,6 +44,7 @@ namespace SajamKnjiga.Core.DAO
         {
             autori.Add(autor);
             storage.Save(autori);
+            AutorSubject.NotifyObservers();
         }
 
         internal void ObrisiAutora(string lk)
@@ -55,6 +58,7 @@ namespace SajamKnjiga.Core.DAO
 
             autori.Remove(autor);
             storage.Save(autori);
+            AutorSubject.NotifyObservers();
         }
 
         internal void IzmeniAutora(Autor autor)
@@ -70,6 +74,7 @@ namespace SajamKnjiga.Core.DAO
             autori[pozicija] = autor;
 
             storage.Save(autori);
+            AutorSubject.NotifyObservers();
         }
 
     }

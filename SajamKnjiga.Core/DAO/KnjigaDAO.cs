@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SajamKnjiga.Core.Observer;
 
 namespace SajamKnjiga.Core.DAO
 {
@@ -13,6 +14,8 @@ namespace SajamKnjiga.Core.DAO
         private List<Knjiga> knjige;
 
         private Storage<Knjiga> storage;
+
+        public Subject KnjigaSubject = new Subject();
 
         private int NadjiPozicijuKnjige(string isbn)
         {
@@ -73,6 +76,7 @@ namespace SajamKnjiga.Core.DAO
             knjige.Add(knjiga);  // ubacujemo novu knjigu u listu
             storage.Save(knjige); // upisuje odmah celu izmenjenu listu u Knjige.txt
 
+            KnjigaSubject.NotifyObservers();
         }
 
         internal void ObrisiKnjigu(string isbn)
@@ -86,6 +90,7 @@ namespace SajamKnjiga.Core.DAO
             }
             knjige.RemoveAt(pozicija);
             storage.Save(knjige);
+            KnjigaSubject.NotifyObservers();
         }
 
         internal void IzmeniKnjigu(Knjiga knjiga)
@@ -104,12 +109,13 @@ namespace SajamKnjiga.Core.DAO
             original.BrojStrana = knjiga.BrojStrana;
 
             storage.Save(knjige);
-
+            KnjigaSubject.NotifyObservers();
         }
 
         internal void SacuvajKnjige()
         {
             storage.Save(knjige);
+            KnjigaSubject.NotifyObservers();
         }
     }
 }
