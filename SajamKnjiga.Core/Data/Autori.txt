@@ -4,3 +4,14 @@ Petar|Petrovic|1975-11-10|Knez Mihailova|12|Beograd|Srbija|0641234567|petar@exam
 Masa|Lazic|1999-12-01|Car Dusan|12|NS|Srbija|913-304310|lfmomfvodv|123446|1
 Nikola|Nisic|2000-12-22|Zvezda|23|Srb|Srbija|94590|ndln@|222|1
 Dzordz|Orvin|1999-02-12|Gunduliceva|23|Beograd|Srbija|063123533|dzordz@gmail.com|233|6
+Elena |Ferante|2000-07-14|Brace Ribnikar|80|Novi Sad|Srbija|6789899|dfghj@gmail.com|12345|7
+Nora|Roberts|1950-07-22|Nepostojeca|1|Nis|Srbija|123456789|fghj@gmail.com|123456|10
+Edgar Alan|Po|1945-01-11|Majevicka|60|Novi Sad|Srbija|34567890|vgcbhsj@gmail.com|12345678902|60
+Den|Braun|2005-06-21|Novosadskog sajma|100|Novi Sad|Srbija|1234567890|dihec@gmail.com|80|5
+Miodrag|Majic|1960-03-19|Bulevar Oslobodjenja|36|Novi Sad|Srbija|23476534|bjiuytf@gmail.com|63|20
+Margaret|Atvud|1950-02-17|Beogradski kej|3|Novi Sad|Novi Sad|34567890|bnjhyfvbn@gmail.com|89|30
+Perl|Bak|1930-12-18|Tolstojeva|51|Beograd|Srbija|345678909876|ndjfsvani@gmail.com|2|20
+Gijom|Muso|1963-06-29|Somborska|7|Sombor|Srbija|3456789876|ebhdc@gmail.com|5|30
+Bil|Brajson|1970-05-19|Vojvodjanska|90|Novi Sad|Srbija|234567890|erthjvnbvri@gmail.com|78|9
+Miroslav|Antic|1940-04-12|Mike Antica|90|Kragujevac|Srbija|45678908|hvbrre@gmail.com|8|30
+Svetlana|Aleksijevic|1985-08-21|Puskinova|34|Novi Sad|Srbija|23456789|ebciew@gmail.com|23|15

@@ -1,0 +1,66 @@
+﻿<Window x:Class="SajamKnjiga.GUI.View.DodajIzmeniKnjigu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodavanje knjige"
+        Height="440"
+        Width="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+
+            <TextBlock Text="ISBN:"/>
+            <TextBox x:Name="ISBNPolje"
+                     Text="{Binding Knjiga.ISBN,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                     Margin="0,3,0,10"/>
+
+            <TextBlock Text="Naziv knjige:"/>
+            <TextBox Text="{Binding Knjiga.Naziv,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                     Margin="0,3,0,10"/>
+
+            <TextBlock Text="Žanr:"/>
+            <TextBox Text="{Binding Knjiga.Zanr,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                     Margin="0,3,0,10"/>
+
+            <TextBlock Text="Godina izdanja:"/>
+            <TextBox x:Name="GodinaPolje"
+                     Margin="0,3,0,10"/>
+
+            <TextBlock Text="Cena (RSD):"/>
+            <TextBox x:Name="CenaPolje"
+                     Margin="0,3,0,10"/>
+
+            <TextBlock Text="Broj strana:"/>
+            <TextBox x:Name="BrojStranaPolje"
+                     Margin="0,3,0,10"/>
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+
+            <Button x:Name="PotvrdiDugme"
+                    Content="Potvrdi"
+                    Width="90"
+                    Margin="0,0,10,0"
+                    Click="Potvrdi_Click"/>
+
+            <Button Content="Odustani"
+                    Width="90"
+                    IsCancel="True"/>
+
+        </StackPanel>
+
+    </Grid>
+</Window>
