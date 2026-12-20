@@ -129,10 +129,17 @@ namespace SajamKnjiga.GUI
 
                 prozor.ShowDialog();
             }
+            else if (GlavniTabovi.SelectedIndex == 2)
+            {
+                DodajIzmeniKnjigu prozor =
+                    new DodajIzmeniKnjigu(knjigaController);
+
+                prozor.Owner = this;
+                prozor.ShowDialog();
+            }
             else
             {
-                MessageBox.Show(
-                    "Dodavanje za ovaj tab još nije implementirano.");
+                MessageBox.Show("Dodavanje za ovaj tab još nije implementirano.");
             }
         }
 
@@ -190,10 +197,31 @@ namespace SajamKnjiga.GUI
 
                 prozor.ShowDialog();
             }
+            else if (GlavniTabovi.SelectedIndex == 2)
+            {
+                if (IzabranaKnjiga == null)
+                {
+                    MessageBox.Show("Izaberite knjigu za izmenu.");
+                    return;
+                }
+
+                Knjiga knjiga = knjigaController.DobaviKnjigu(IzabranaKnjiga.ISBN);
+
+                if (knjiga == null)
+                {
+                    MessageBox.Show("Knjiga nije pronađena.");
+                    return;
+                }
+
+                DodajIzmeniKnjigu prozor =
+                    new DodajIzmeniKnjigu(knjigaController, knjiga);
+
+                prozor.Owner = this;
+                prozor.ShowDialog();
+            }
             else
             {
-                MessageBox.Show(
-                    "Izmena za ovaj tab još nije implementirana.");
+                MessageBox.Show("Izmena za ovaj tab još nije implementirana.");
             }
         }
 

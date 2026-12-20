@@ -1,4 +1,17 @@
 dhcb|Na Drini cuprija|Roman|1945|1200|350|1003%123446|0
 evhf|Dervis i smrt|Roman|1966|1500|400|123446|0
 stt|Andjeo|Biblijski|1999|4500|230||0
-567|Dani u decembru|romanticna|2000|1200|200||1
+567|Jednog dana u decembru|Romantika|2015|1200|200||1
+abcd|Mali princ|Novela|1943|1000|40||0
+yui|Moja genijalna prijateljica|Drama|2015|2000|250||0
+12|Telo|Publicistika|2000|1500|300||0
+13|Sluskinjina prica|Naucna fantastika|2020|800|250||0
+14|Ostrvo pelikana|Drama|2025|1450|250||0
+15|Izabrana dela|Drama|1970|2000|350||0
+16|Andjeli i demoni|Triler|2015|1370|230||0
+17|Cernobiljska molitva|Istorijski|1913|1240|150||0
+18|Rudnik|Drama|2026|1400|170||0
+19|Agonija i ekstaza|Istorijski |1990|1700|600||0
+20|Silmarilion|Naucna fantastika|1980|800|150||0
+21|Svetionik|Novela|1995|1500|220||0
+22|Tu gde pocinje nebo|Pesme|1985|1000|95||0
