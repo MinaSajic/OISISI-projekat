@@ -10,7 +10,6 @@ namespace SajamKnjiga.Core.DAO
 {
     public class PovezivanjeEntiteta
     {
-
         private AutorDAO autori;
         private KnjigaDAO knjige;
         private PosetilacDAO posetioci;
@@ -19,11 +18,8 @@ namespace SajamKnjiga.Core.DAO
 
         public AutorService AutoriServis { get; }
         public KnjigaService KnjigeServis { get; }
-
         public KupovinaService KupovineServis { get; }
-
         public PosetilacService PosetiociServis { get; }
-
         public IzdavacService IzdavaciServis { get; }
 
         public PovezivanjeEntiteta()
@@ -40,6 +36,7 @@ namespace SajamKnjiga.Core.DAO
 
             posetioci = new PosetilacDAO();
             kupovine = new KupovinaDAO();
+
             KupovineServis = new KupovinaService(kupovine);
             PosetiociServis = new PosetilacService(posetioci);
 
@@ -58,6 +55,7 @@ namespace SajamKnjiga.Core.DAO
             {
                 autor.Knjige.Clear();
             }
+
             foreach (Knjiga knjiga in knjige.DobaviSveKnjige())
             {
                 knjiga.Autori.Clear();
@@ -95,6 +93,7 @@ namespace SajamKnjiga.Core.DAO
             autor.Knjige.Add(knjiga);
 
             knjige.SacuvajKnjige();
+
             PoveziIzdavaceIAutore();
 
             return true;
@@ -120,6 +119,7 @@ namespace SajamKnjiga.Core.DAO
             autor.Knjige.Remove(knjiga);
 
             knjige.SacuvajKnjige();
+
             PoveziIzdavaceIAutore();
 
             return true;
@@ -135,24 +135,29 @@ namespace SajamKnjiga.Core.DAO
             return UkloniAutoraSaKnjige(isbn, lk);
         }
 
-
         public void poveziPosetioceIKnjige()
         {
-            foreach (Posetilac posetilac in posetioci.DobaviSvePosetioce())
+            foreach (Posetilac posetilac in
+                     posetioci.DobaviSvePosetioce())
             {
                 posetilac.Kupovine.Clear();
             }
 
-            foreach (Kupovina kupovina in kupovine.DobaviSveKupovine())
+            foreach (Kupovina kupovina in
+                     kupovine.DobaviSveKupovine())
             {
-                Posetilac posetilac = posetioci.DobaviPosetioca(kupovina.Posetilac.BrojClanskeKarte);
-                Knjiga knjiga = knjige.DobaviKnjigu(kupovina.Knjiga.ISBN);
+                Posetilac posetilac =
+                    posetioci.DobaviPosetioca(
+                        kupovina.Posetilac.BrojClanskeKarte);
 
+                Knjiga knjiga =
+                    knjige.DobaviKnjigu(kupovina.Knjiga.ISBN);
 
                 if (posetilac != null && knjiga != null)
                 {
                     kupovina.Posetilac = posetilac;
                     kupovina.Knjiga = knjiga;
+
                     posetilac.Kupovine.Add(kupovina);
                 }
             }
@@ -160,11 +165,13 @@ namespace SajamKnjiga.Core.DAO
 
         private void PoveziListuZeljaSaKnjigama()
         {
-            foreach (Posetilac posetilac in posetioci.DobaviSvePosetioce())
+            foreach (Posetilac posetilac in
+                     posetioci.DobaviSvePosetioce())
             {
                 posetilac.ListaZelja.Clear();
 
-                foreach (string isbn in posetilac.IsbnKnjigaNaListiZelja)
+                foreach (string isbn in
+                         posetilac.IsbnKnjigaNaListiZelja)
                 {
                     Knjiga knjiga = knjige.DobaviKnjigu(isbn);
 
@@ -176,10 +183,12 @@ namespace SajamKnjiga.Core.DAO
             }
         }
 
-
-        public bool DodajKnjiguNaListuZelja(string brojKarte, string isbn)
+        public bool DodajKnjiguNaListuZelja(
+            string brojKarte, string isbn)
         {
-            Posetilac posetilac = posetioci.DobaviPosetioca(brojKarte);
+            Posetilac posetilac =
+                posetioci.DobaviPosetioca(brojKarte);
+
             Knjiga knjiga = knjige.DobaviKnjigu(isbn);
 
             if (posetilac == null || knjiga == null)
@@ -194,22 +203,26 @@ namespace SajamKnjiga.Core.DAO
 
             posetilac.IsbnKnjigaNaListiZelja.Add(knjiga.ISBN);
             posetilac.ListaZelja.Add(knjiga);
+
             posetioci.SacuvajPosetioce();
 
             return true;
         }
 
-        public bool UkloniKnjiguSaListeZelja(string brojKarte, string isbn)
+        public bool UkloniKnjiguSaListeZelja(
+            string brojKarte, string isbn)
         {
-            Posetilac posetilac = posetioci.DobaviPosetioca(brojKarte);
+            Posetilac posetilac =
+                posetioci.DobaviPosetioca(brojKarte);
+
             Knjiga knjiga = knjige.DobaviKnjigu(isbn);
 
-            if(posetilac == null || knjiga == null)
+            if (posetilac == null || knjiga == null)
             {
                 return false;
             }
 
-            if(!posetilac.IsbnKnjigaNaListiZelja.Contains(isbn))
+            if (!posetilac.IsbnKnjigaNaListiZelja.Contains(isbn))
             {
                 return false;
             }
@@ -224,23 +237,25 @@ namespace SajamKnjiga.Core.DAO
 
         private void PoveziIzdavaceIKnjige()
         {
-            foreach(Izdavac izdavac in izdavaci.DobaviSveIzdavace())
+            foreach (Izdavac izdavac in
+                     izdavaci.DobaviSveIzdavace())
             {
                 izdavac.SpisakKnjiga.Clear();
             }
 
-            foreach(Knjiga knjiga in knjige.DobaviSveKnjige())
+            foreach (Knjiga knjiga in knjige.DobaviSveKnjige())
             {
                 knjiga.Izdavac = null;
 
-                if(knjiga.SifraIzdavaca == 0)
+                if (knjiga.SifraIzdavaca == 0)
                 {
                     continue;
                 }
 
-                Izdavac izdavac = izdavaci.DobaviIzdavaca(knjiga.SifraIzdavaca);
+                Izdavac izdavac =
+                    izdavaci.DobaviIzdavaca(knjiga.SifraIzdavaca);
 
-                if(izdavac != null)
+                if (izdavac != null)
                 {
                     knjiga.Izdavac = izdavac;
                     izdavac.SpisakKnjiga.Add(knjiga);
@@ -253,26 +268,28 @@ namespace SajamKnjiga.Core.DAO
             Knjiga knjiga = knjige.DobaviKnjigu(isbn);
             Izdavac izdavac = izdavaci.DobaviIzdavaca(sifra);
 
-            if(knjiga == null || izdavac == null)
+            if (knjiga == null || izdavac == null)
             {
                 return false;
             }
 
-            if(knjiga.SifraIzdavaca == sifra)
+            if (knjiga.SifraIzdavaca == sifra)
             {
                 return false;
             }
 
-            if(knjiga.Izdavac != null)
+            if (knjiga.Izdavac != null)
             {
                 knjiga.Izdavac.SpisakKnjiga.Remove(knjiga);
             }
 
             knjiga.SifraIzdavaca = sifra;
             knjiga.Izdavac = izdavac;
+
             izdavac.SpisakKnjiga.Add(knjiga);
 
             knjige.SacuvajKnjige();
+
             PoveziIzdavaceIAutore();
 
             return true;
@@ -280,21 +297,50 @@ namespace SajamKnjiga.Core.DAO
 
         private void PoveziIzdavaceIAutore()
         {
-            foreach(Izdavac izdavac in izdavaci.DobaviSveIzdavace())
+            foreach (Izdavac izdavac in
+                     izdavaci.DobaviSveIzdavace())
             {
                 izdavac.SpisakAutora.Clear();
 
-                foreach(Knjiga knjiga in izdavac.SpisakKnjiga)
+                foreach (Knjiga knjiga in izdavac.SpisakKnjiga)
                 {
-                    foreach(Autor autor in knjiga.Autori)
+                    foreach (Autor autor in knjiga.Autori)
                     {
-                        if(!izdavac.SpisakAutora.Exists(a => a.LK == autor.LK))
+                        if (!izdavac.SpisakAutora.Exists(
+                            a => a.LK == autor.LK))
                         {
                             izdavac.SpisakAutora.Add(autor);
                         }
                     }
                 }
             }
+        }
+
+        // BRISANJE POSETIOCA I NJEGOVIH KUPOVINA
+
+        public bool ObrisiPosetioca(string brojClanskeKarte)
+        {
+            if (!PosetiociServis.PostojiLiPosetilac(brojClanskeKarte))
+            {
+                return false;
+            }
+
+            List<Kupovina> kupovinePosetioca =
+                KupovineServis.DobaviSveKupovine()
+                .Where(k => k.Posetilac.BrojClanskeKarte ==
+                            brojClanskeKarte)
+                .ToList();
+
+            foreach (Kupovina kupovina in kupovinePosetioca)
+            {
+                if (!KupovineServis.BrisanjeKupovine(
+                    brojClanskeKarte, kupovina.Knjiga.ISBN))
+                {
+                    return false;
+                }
+            }
+
+            return PosetiociServis.IzbrisiPosetioca(brojClanskeKarte);
         }
     }
 }

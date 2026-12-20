@@ -1,64 +1,70 @@
 ﻿using System;
-using System.ComponentModel;
+using System.Linq;
 using System.Windows;
 using SajamKnjiga.Core.Models;
+using SajamKnjiga.GUI.Controllers;
 using SajamKnjiga.GUI.DTO;
 
 namespace SajamKnjiga.GUI.View
 {
-    public partial class DodajKupovinu : Window
+    public partial class DodajIzdavaca : Window
     {
-        public KupovinaDTO Kupovina { get; set; }
+        public IzdavacDTO Izdavac { get; set; }
 
-        public int[] Ocene { get; set; }
+        private readonly IzdavacController izdavacController;
 
-        public DodajKupovinu(Posetilac posetilac, Knjiga knjiga)
+        public DodajIzdavaca(IzdavacController izdavacController)
         {
             InitializeComponent();
 
-            Kupovina = new KupovinaDTO(new Kupovina
-            {
-                Posetilac = posetilac,
-                Knjiga = knjiga,
-                DatumKupovine = DateOnly.FromDateTime(DateTime.Today),
-                Ocena = 1,
-                Komentar = ""
-            });
+            this.izdavacController = izdavacController;
 
-            Ocene = new int[] { 1, 2, 3, 4, 5 };
+            Izdavac = new IzdavacDTO();
 
             DataContext = this;
-
-            Kupovina.PropertyChanged += Kupovina_PropertyChanged;
-
-            PotvrdiDugme.IsEnabled = ValidanUnos();
-        }
-
-        private void Kupovina_PropertyChanged(
-            object? sender, PropertyChangedEventArgs e)
-        {
-            PotvrdiDugme.IsEnabled = ValidanUnos();
-        }
-
-        private bool ValidanUnos()
-        {
-            return Kupovina.DatumKupovine.HasValue
-
-                && Kupovina.DatumKupovine.Value.Date <= DateTime.Today
-
-                && Kupovina.Ocena >= 1
-                && Kupovina.Ocena <= 5
-
-                && !Kupovina.Komentar.Contains('|')
-                && !Kupovina.Komentar.Contains('\n')
-                && !Kupovina.Komentar.Contains('\r');
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            if (ValidanUnos())
+            if (!int.TryParse(SifraTextBox.Text, out int sifra)
+                || sifra <= 0
+                || string.IsNullOrWhiteSpace(Izdavac.Naziv)
+                || string.IsNullOrWhiteSpace(Izdavac.LkSefa))
             {
+                MessageBox.Show("Neispravan unos podataka.");
+                return;
+            }
+
+            Izdavac.Sifra = sifra;
+
+            if (izdavacController.PostojiLiIzdavac(Izdavac.Sifra))
+            {
+                MessageBox.Show("Izdavač sa tom šifrom već postoji.");
+                return;
+            }
+
+            Autor? sef = izdavacController.DobaviKandidateZaSefa()
+                .FirstOrDefault(a => a.LK == Izdavac.LkSefa);
+
+            if (sef == null)
+            {
+                MessageBox.Show(
+                    "Šef mora biti postojeći autor sa najmanje 5 godina iskustva.");
+
+                return;
+            }
+
+            try
+            {
+                Izdavac izdavac = Izdavac.ToIzdavac(sef);
+
+                izdavacController.DodajIzdavaca(izdavac);
+
                 DialogResult = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
             }
         }
     }

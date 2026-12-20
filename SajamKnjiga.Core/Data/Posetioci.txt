@@ -1,2 +1,2 @@
-Pera|Peric|2001-03-02|Partizanska|21|NS|RS|290346|NFSONSN|12|2|V|4|edg;dhcb;evhf;stt
-Marija |Lazic|2001-06-03|Futoska|32|NS|Srbija|20480305|marija@gmail.com|22|3|V|5|dhcb;evhf
+Pera|Peric|2002-03-02|Partizanska|21|NS|RS|290346|pera@example.com|12|2|V|2.6666666666666665|edg;dhcb;stt
+Mara|Maric|2000-02-01|Vuk Karadzic|21|Novi Sad|Srbija|060332211|maraodmara@gmail.com|11|1|R|0|

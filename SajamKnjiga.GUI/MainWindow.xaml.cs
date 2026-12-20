@@ -25,6 +25,7 @@ namespace SajamKnjiga.GUI
         } = new ObservableCollection<PosetilacDTO>();
 
         public PosetilacDTO? IzabraniPosetilac { get; set; }
+
         public ObservableCollection<AutorDTO> Autori
         {
             get;
@@ -45,6 +46,7 @@ namespace SajamKnjiga.GUI
         private readonly PosetilacController posetilacController;
         private readonly AutorController autorController;
         private readonly KnjigaController knjigaController;
+
         private const int VelicinaStranice = 16;
 
         private int trenutnaStranaAutora = 1;
@@ -56,8 +58,13 @@ namespace SajamKnjiga.GUI
         private string poslednjaKolonaAutora = "";
         private string poslednjaKolonaKnjiga = "";
 
-        private ListSortDirection smerAutora = ListSortDirection.Ascending;
-        private ListSortDirection smerKnjiga = ListSortDirection.Ascending;
+        private string upitPosetilaca = "";
+
+        private ListSortDirection smerAutora =
+            ListSortDirection.Ascending;
+
+        private ListSortDirection smerKnjiga =
+            ListSortDirection.Ascending;
 
         private readonly DispatcherTimer timer;
 
@@ -100,6 +107,8 @@ namespace SajamKnjiga.GUI
             timer.Start();
         }
 
+        // DODAVANJE
+
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
             if (GlavniTabovi.SelectedIndex == 0)
@@ -122,9 +131,13 @@ namespace SajamKnjiga.GUI
             }
             else
             {
-                MessageBox.Show("Dodavanje za ovaj tab još nije implementirano.");
+                MessageBox.Show(
+                    "Dodavanje za ovaj tab još nije implementirano.");
             }
         }
+
+        // IZMENA
+
         private void Izmeni_Click(object sender, RoutedEventArgs e)
         {
             if (GlavniTabovi.SelectedIndex == 0)
@@ -146,7 +159,8 @@ namespace SajamKnjiga.GUI
                 }
 
                 IzmeniPosetioca prozor =
-                    new IzmeniPosetioca(posetilacController, posetilac);
+                    new IzmeniPosetioca(
+                        posetilacController, posetilac);
 
                 prozor.Owner = this;
 
@@ -160,7 +174,8 @@ namespace SajamKnjiga.GUI
                     return;
                 }
 
-                Autor autor = autorController.DobaviAutora(IzabraniAutor.LK);
+                Autor autor =
+                    autorController.DobaviAutora(IzabraniAutor.LK);
 
                 if (autor == null)
                 {
@@ -172,13 +187,18 @@ namespace SajamKnjiga.GUI
                     new DodajIzmeniAutora(autorController, autor);
 
                 prozor.Owner = this;
+
                 prozor.ShowDialog();
             }
             else
             {
-                MessageBox.Show("Izmena za ovaj tab još nije implementirana.");
+                MessageBox.Show(
+                    "Izmena za ovaj tab još nije implementirana.");
             }
         }
+
+        // BRISANJE
+
         private void Obrisi_Click(object sender, RoutedEventArgs e)
         {
             if (GlavniTabovi.SelectedIndex == 0)
@@ -197,8 +217,9 @@ namespace SajamKnjiga.GUI
 
                 if (rezultat == MessageBoxResult.Yes)
                 {
-                    bool obrisan = posetilacController.ObrisiPosetioca(
-                        IzabraniPosetilac.BrojClanskeKarte);
+                    bool obrisan =
+                        posetilacController.ObrisiPosetioca(
+                            IzabraniPosetilac.BrojClanskeKarte);
 
                     if (!obrisan)
                     {
@@ -222,7 +243,8 @@ namespace SajamKnjiga.GUI
 
                 if (rezultat == MessageBoxResult.Yes)
                 {
-                    bool obrisan = autorController.ObrisiAutora(IzabraniAutor.LK);
+                    bool obrisan =
+                        autorController.ObrisiAutora(IzabraniAutor.LK);
 
                     if (!obrisan)
                     {
@@ -247,7 +269,9 @@ namespace SajamKnjiga.GUI
 
                 if (rezultat == MessageBoxResult.Yes)
                 {
-                    bool obrisana = knjigaController.ObrisiKnjigu(IzabranaKnjiga.ISBN);
+                    bool obrisana =
+                        knjigaController.ObrisiKnjigu(
+                            IzabranaKnjiga.ISBN);
 
                     if (!obrisana)
                     {
@@ -258,42 +282,69 @@ namespace SajamKnjiga.GUI
             }
             else
             {
-                MessageBox.Show("Brisanje za ovaj tab još nije implementirano.");
+                MessageBox.Show(
+                    "Brisanje za ovaj tab još nije implementirano.");
             }
         }
+
+        // PRETRAGA POSETILACA
+
+        private void OsveziPosetioce()
+        {
+            Posetioci.Clear();
+
+            foreach (Posetilac posetilac in
+                     posetilacController.PretraziPosetioce(
+                         upitPosetilaca))
+            {
+                Posetioci.Add(new PosetilacDTO(posetilac));
+            }
+        }
+
+        // PRETRAGA ENTITETA
+
         private void Pretrazi_Click(object sender, RoutedEventArgs e)
         {
             string upit = PretragaTextBox.Text.Trim();
 
-            if (GlavniTabovi.SelectedIndex == 1)
+            if (GlavniTabovi.SelectedIndex == 0)
+            {
+                upitPosetilaca = upit;
+
+                OsveziPosetioce();
+            }
+            else if (GlavniTabovi.SelectedIndex == 1)
             {
                 sviAutori.Clear();
 
-                foreach (Autor autor in autorController.PretraziAutore(upit))
+                foreach (Autor autor in
+                         autorController.PretraziAutore(upit))
                 {
                     sviAutori.Add(new AutorDTO(autor));
                 }
 
                 trenutnaStranaAutora = 1;
+
                 PrikaziStranicuAutora();
             }
             else if (GlavniTabovi.SelectedIndex == 2)
             {
                 sveKnjige.Clear();
 
-                foreach (Knjiga knjiga in knjigaController.PretraziKnjige(upit))
+                foreach (Knjiga knjiga in
+                         knjigaController.PretraziKnjige(upit))
                 {
                     sveKnjige.Add(new KnjigaDTO(knjiga));
                 }
 
                 trenutnaStranaKnjiga = 1;
+
                 PrikaziStranicuKnjiga();
             }
-            else
-            {
-                MessageBox.Show("Pretraga posetilaca još nije povezana.");
-            }
         }
+
+        // CUVANJE PODATAKA
+
         private void Sacuvaj_Click(object sender, RoutedEventArgs e)
         {
             SistemController sistemController =
@@ -318,12 +369,17 @@ namespace SajamKnjiga.GUI
                     MessageBoxImage.Error);
             }
         }
-        private void OtvoriIzdavace_Click(object sender, RoutedEventArgs e)
+
+        // OTVARANJE IZDAVACA
+
+        private void OtvoriIzdavace_Click(
+            object sender, RoutedEventArgs e)
         {
             IzdavacController izdavacController =
                 new IzdavacController(povezivanje);
 
-            Izdavaci prozor = new Izdavaci(izdavacController);
+            Izdavaci prozor =
+                new Izdavaci(izdavacController);
 
             prozor.Owner = this;
 
@@ -331,18 +387,23 @@ namespace SajamKnjiga.GUI
         }
 
         // PAGINACIJA AUTORA
+
         private void PrikaziStranicuAutora()
         {
             int ukupanBrojStranica = Math.Max(1,
-                (sviAutori.Count + VelicinaStranice - 1) / VelicinaStranice);
+                (sviAutori.Count + VelicinaStranice - 1)
+                / VelicinaStranice);
 
             trenutnaStranaAutora = Math.Max(1,
                 Math.Min(trenutnaStranaAutora, ukupanBrojStranica));
 
             Autori.Clear();
 
-            int pocetak = (trenutnaStranaAutora - 1) * VelicinaStranice;
-            int kraj = Math.Min(pocetak + VelicinaStranice, sviAutori.Count);
+            int pocetak =
+                (trenutnaStranaAutora - 1) * VelicinaStranice;
+
+            int kraj =
+                Math.Min(pocetak + VelicinaStranice, sviAutori.Count);
 
             for (int i = pocetak; i < kraj; i++)
             {
@@ -352,23 +413,31 @@ namespace SajamKnjiga.GUI
             StranaAutor.Text =
                 $"Strana {trenutnaStranaAutora} / {ukupanBrojStranica}";
 
-            PrethodnaAutor.IsEnabled = trenutnaStranaAutora > 1;
-            SledecaAutor.IsEnabled = trenutnaStranaAutora < ukupanBrojStranica;
+            PrethodnaAutor.IsEnabled =
+                trenutnaStranaAutora > 1;
+
+            SledecaAutor.IsEnabled =
+                trenutnaStranaAutora < ukupanBrojStranica;
         }
 
         // PAGINACIJA KNJIGA
+
         private void PrikaziStranicuKnjiga()
         {
             int ukupanBrojStranica = Math.Max(1,
-                (sveKnjige.Count + VelicinaStranice - 1) / VelicinaStranice);
+                (sveKnjige.Count + VelicinaStranice - 1)
+                / VelicinaStranice);
 
             trenutnaStranaKnjiga = Math.Max(1,
                 Math.Min(trenutnaStranaKnjiga, ukupanBrojStranica));
 
             Knjige.Clear();
 
-            int pocetak = (trenutnaStranaKnjiga - 1) * VelicinaStranice;
-            int kraj = Math.Min(pocetak + VelicinaStranice, sveKnjige.Count);
+            int pocetak =
+                (trenutnaStranaKnjiga - 1) * VelicinaStranice;
+
+            int kraj =
+                Math.Min(pocetak + VelicinaStranice, sveKnjige.Count);
 
             for (int i = pocetak; i < kraj; i++)
             {
@@ -378,33 +447,49 @@ namespace SajamKnjiga.GUI
             StranaKnjiga.Text =
                 $"Strana {trenutnaStranaKnjiga} / {ukupanBrojStranica}";
 
-            PrethodnaKnjiga.IsEnabled = trenutnaStranaKnjiga > 1;
-            SledecaKnjiga.IsEnabled = trenutnaStranaKnjiga < ukupanBrojStranica;
+            PrethodnaKnjiga.IsEnabled =
+                trenutnaStranaKnjiga > 1;
+
+            SledecaKnjiga.IsEnabled =
+                trenutnaStranaKnjiga < ukupanBrojStranica;
         }
-        private void PrethodnaAutor_Click(object sender, RoutedEventArgs e)
+
+        private void PrethodnaAutor_Click(
+            object sender, RoutedEventArgs e)
         {
             trenutnaStranaAutora--;
+
             PrikaziStranicuAutora();
         }
 
-        private void SledecaAutor_Click(object sender, RoutedEventArgs e)
+        private void SledecaAutor_Click(
+            object sender, RoutedEventArgs e)
         {
             trenutnaStranaAutora++;
+
             PrikaziStranicuAutora();
         }
 
-        private void PrethodnaKnjiga_Click(object sender, RoutedEventArgs e)
+        private void PrethodnaKnjiga_Click(
+            object sender, RoutedEventArgs e)
         {
             trenutnaStranaKnjiga--;
+
             PrikaziStranicuKnjiga();
         }
 
-        private void SledecaKnjiga_Click(object sender, RoutedEventArgs e)
+        private void SledecaKnjiga_Click(
+            object sender, RoutedEventArgs e)
         {
             trenutnaStranaKnjiga++;
+
             PrikaziStranicuKnjiga();
         }
-        private void AutoriGrid_Sorting(object sender, DataGridSortingEventArgs e)
+
+        // SORTIRANJE AUTORA
+
+        private void AutoriGrid_Sorting(
+            object sender, DataGridSortingEventArgs e)
         {
             e.Handled = true;
 
@@ -412,7 +497,8 @@ namespace SajamKnjiga.GUI
 
             if (poslednjaKolonaAutora == kolona)
             {
-                smerAutora = smerAutora == ListSortDirection.Ascending
+                smerAutora =
+                    smerAutora == ListSortDirection.Ascending
                     ? ListSortDirection.Descending
                     : ListSortDirection.Ascending;
             }
@@ -422,7 +508,9 @@ namespace SajamKnjiga.GUI
             }
 
             poslednjaKolonaAutora = kolona;
-            bool rastuce = smerAutora == ListSortDirection.Ascending;
+
+            bool rastuce =
+                smerAutora == ListSortDirection.Ascending;
 
             sviAutori = kolona switch
             {
@@ -450,14 +538,21 @@ namespace SajamKnjiga.GUI
             };
 
             foreach (DataGridColumn c in AutoriGrid.Columns)
+            {
                 c.SortDirection = null;
+            }
 
             e.Column.SortDirection = smerAutora;
 
             trenutnaStranaAutora = 1;
+
             PrikaziStranicuAutora();
         }
-        private void KnjigeGrid_Sorting(object sender, DataGridSortingEventArgs e)
+
+        // SORTIRANJE KNJIGA
+
+        private void KnjigeGrid_Sorting(
+            object sender, DataGridSortingEventArgs e)
         {
             e.Handled = true;
 
@@ -465,7 +560,8 @@ namespace SajamKnjiga.GUI
 
             if (poslednjaKolonaKnjiga == kolona)
             {
-                smerKnjiga = smerKnjiga == ListSortDirection.Ascending
+                smerKnjiga =
+                    smerKnjiga == ListSortDirection.Ascending
                     ? ListSortDirection.Descending
                     : ListSortDirection.Ascending;
             }
@@ -475,7 +571,9 @@ namespace SajamKnjiga.GUI
             }
 
             poslednjaKolonaKnjiga = kolona;
-            bool rastuce = smerKnjiga == ListSortDirection.Ascending;
+
+            bool rastuce =
+                smerKnjiga == ListSortDirection.Ascending;
 
             sveKnjige = kolona switch
             {
@@ -503,11 +601,14 @@ namespace SajamKnjiga.GUI
             };
 
             foreach (DataGridColumn c in KnjigeGrid.Columns)
+            {
                 c.SortDirection = null;
+            }
 
             e.Column.SortDirection = smerKnjiga;
 
             trenutnaStranaKnjiga = 1;
+
             PrikaziStranicuKnjiga();
         }
 
@@ -517,19 +618,14 @@ namespace SajamKnjiga.GUI
         {
             // POSETIOCI
 
-            Posetioci.Clear();
-
-            foreach (Posetilac posetilac in
-                     posetilacController.DobaviSvePosetioce())
-            {
-                Posetioci.Add(new PosetilacDTO(posetilac));
-            }
+            OsveziPosetioce();
 
             // AUTORI
 
             sviAutori.Clear();
 
-            foreach (Autor autor in autorController.DobaviSveAutore())
+            foreach (Autor autor in
+                     autorController.DobaviSveAutore())
             {
                 sviAutori.Add(new AutorDTO(autor));
             }
@@ -540,7 +636,8 @@ namespace SajamKnjiga.GUI
 
             sveKnjige.Clear();
 
-            foreach (Knjiga knjiga in knjigaController.DobaviSveKnjige())
+            foreach (Knjiga knjiga in
+                     knjigaController.DobaviSveKnjige())
             {
                 sveKnjige.Add(new KnjigaDTO(knjiga));
             }
@@ -574,17 +671,31 @@ namespace SajamKnjiga.GUI
             Close();
         }
 
+        // ABOUT
+
         private void About_Click(
             object sender, RoutedEventArgs e)
         {
             MessageBox.Show(
                 "Sajam knjiga\n" +
                 "Verzija 1.0\n\n" +
-                "Informacioni sistem uprave sajma knjiga.\n\n" +
-                "Autori:\n" +
+
+                "Opis aplikacije:\n" +
+                "Informacioni sistem za upravljanje sajmom knjiga, " +
+                "posetiocima, autorima, knjigama i izdavačima.\n\n" +
+
+                "Autorke:\n\n" +
+
                 "Mina Sajić\n" +
-                "Mia Buhmiler",
-                "About");
+                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu, " +
+                "smer Računarstvo i automatika.\n\n" +
+
+                "Mia Buhmiler\n" +
+                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu.",
+
+                "About",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
 
         // STATUS BAR

@@ -1,54 +1,38 @@
-﻿<Window x:Class="SajamKnjiga.GUI.View.DodajKupovinu"
+﻿<Window x:Class="SajamKnjiga.GUI.View.DodajIzdavaca"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Upis kupovine"
-        Height="420"
+        Title="Dodavanje izdavača"
+        Height="320"
         Width="420"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
 
     <StackPanel Margin="20">
 
-        <Label Content="ISBN knjige:"/>
+        <Label Content="Šifra izdavača:"/>
 
-        <TextBox Text="{Binding Kupovina.ISBN}"
-                 IsReadOnly="True"/>
+        <TextBox x:Name="SifraTextBox"
+                 Text="{Binding Izdavac.Sifra,
+                        UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Content="Naziv knjige:"/>
+        <Label Content="Naziv izdavača:"/>
 
-        <TextBox Text="{Binding Kupovina.NazivKnjige, Mode=OneWay}"
-                 IsReadOnly="True"/>
+        <TextBox Text="{Binding Izdavac.Naziv,
+                        UpdateSourceTrigger=PropertyChanged}"/>
 
-        <Label Content="Datum kupovine:"/>
+        <Label Content="Broj lične karte šefa:"/>
 
-        <DatePicker
-            SelectedDate="{Binding Kupovina.DatumKupovine,
-                           UpdateSourceTrigger=PropertyChanged}"/>
-
-        <Label Content="Ocena:"/>
-
-        <ComboBox ItemsSource="{Binding Ocene}"
-                  SelectedItem="{Binding Kupovina.Ocena,
-                                  UpdateSourceTrigger=PropertyChanged}"/>
-
-        <Label Content="Komentar:"/>
-
-        <TextBox Text="{Binding Kupovina.Komentar,
-                        UpdateSourceTrigger=PropertyChanged}"
-                 AcceptsReturn="True"
-                 TextWrapping="Wrap"
-                 Height="70"/>
+        <TextBox Text="{Binding Izdavac.LkSefa,
+                        UpdateSourceTrigger=PropertyChanged}"/>
 
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Margin="0,20,0,0">
 
-            <Button x:Name="PotvrdiDugme"
-                    Content="Potvrdi"
+            <Button Content="Potvrdi"
                     Width="100"
                     Height="30"
                     Margin="5"
-                    IsEnabled="False"
                     Click="Potvrdi_Click"/>
 
             <Button Content="Odustani"

@@ -33,16 +33,32 @@
                     </MenuItem.Icon>
 
                     <MenuItem Header="Posetioci"
-                              Click="OtvoriPosetioce_Click"/>
+                              Click="OtvoriPosetioce_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="👥"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
 
                     <MenuItem Header="Knjige"
-                              Click="OtvoriKnjige_Click"/>
+                              Click="OtvoriKnjige_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="📚"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
 
                     <MenuItem Header="Autori"
-                              Click="OtvoriAutore_Click"/>
+                              Click="OtvoriAutore_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="✍"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
 
                     <MenuItem Header="Izdavači"
-                              Click="OtvoriIzdavace_Click"/>
+                              Click="OtvoriIzdavace_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="🏢"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
 
                 </MenuItem>
 
@@ -106,7 +122,7 @@
                         ToolTip="Izmena izabranog entiteta"
                         Click="Izmeni_Click"
                         Width="35"
-                        Height="30">        
+                        Height="30">
 
                     <TextBlock Text="✎" FontSize="20"/>
 
@@ -116,7 +132,7 @@
                         ToolTip="Brisanje izabranog entiteta"
                         Click="Obrisi_Click"
                         Width="35"
-                        Height="30">            
+                        Height="30">
 
                     <TextBlock Text="🗑" FontSize="18"/>
 
@@ -223,149 +239,168 @@
             <!-- AUTORI -->
 
             <TabItem Header="Autori">
+
                 <DockPanel>
 
+                    <!-- PAGINACIJA AUTORA -->
+
                     <StackPanel DockPanel.Dock="Bottom"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Center"
-                    Margin="0,8">
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Margin="0,8">
 
                         <Button x:Name="PrethodnaAutor"
-                    Content="Prethodna"
-                    Width="90"
-                    Margin="5"
-                    Click="PrethodnaAutor_Click"
-                    IsEnabled="False"/>
+                                Content="Prethodna"
+                                Width="90"
+                                Margin="5"
+                                Click="PrethodnaAutor_Click"
+                                IsEnabled="False"/>
 
                         <TextBlock x:Name="StranaAutor"
-                       Text="Strana 1 / 1"
-                       VerticalAlignment="Center"
-                       Margin="10,0"/>
+                                   Text="Strana 1 / 1"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0"/>
 
                         <Button x:Name="SledecaAutor"
-                    Content="Sledeća"
-                    Width="90"
-                    Margin="5"
-                    Click="SledecaAutor_Click"
-                    IsEnabled="False"/>
+                                Content="Sledeća"
+                                Width="90"
+                                Margin="5"
+                                Click="SledecaAutor_Click"
+                                IsEnabled="False"/>
 
                     </StackPanel>
 
                     <!-- TABELA AUTORA -->
 
                     <DataGrid x:Name="AutoriGrid"
-                  ItemsSource="{Binding Autori}"
-                  SelectedItem="{Binding IzabraniAutor, Mode=TwoWay}"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  SelectionMode="Single"
-                  CanUserAddRows="False"
-                  CanUserSortColumns="True"
-                  Sorting="AutoriGrid_Sorting">
+                              ItemsSource="{Binding Autori}"
+                              SelectedItem="{Binding IzabraniAutor,
+                                             Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserAddRows="False"
+                              CanUserSortColumns="True"
+                              Sorting="AutoriGrid_Sorting">
 
                         <DataGrid.Columns>
 
-                            <DataGridTextColumn Header="Ime"
-                                    Binding="{Binding Ime}"
-                                    Width="*"/>
+                            <DataGridTextColumn
+                                Header="Ime"
+                                Binding="{Binding Ime}"
+                                Width="*"/>
 
-                            <DataGridTextColumn Header="Prezime"
-                                    Binding="{Binding Prezime}"
-                                    Width="*"/>
+                            <DataGridTextColumn
+                                Header="Prezime"
+                                Binding="{Binding Prezime}"
+                                Width="*"/>
 
-                            <DataGridTextColumn Header="Broj LK"
-                                    Binding="{Binding LK}"
-                                    Width="*"/>
+                            <DataGridTextColumn
+                                Header="Broj LK"
+                                Binding="{Binding LK}"
+                                Width="*"/>
 
-                            <DataGridTextColumn Header="Datum rođenja"
-                                    Binding="{Binding DatumRodjenja,
-                                              StringFormat=dd.MM.yyyy.}"
-                                    Width="*"/>
+                            <DataGridTextColumn
+                                Header="Datum rođenja"
+                                Binding="{Binding DatumRodjenja,
+                                          StringFormat=dd.MM.yyyy.}"
+                                Width="*"/>
 
-                            <DataGridTextColumn Header="E-mail"
-                                    Binding="{Binding Email}"
-                                    Width="2*"/>
+                            <DataGridTextColumn
+                                Header="E-mail"
+                                Binding="{Binding Email}"
+                                Width="2*"/>
 
                         </DataGrid.Columns>
 
                     </DataGrid>
 
                 </DockPanel>
+
             </TabItem>
 
             <!-- KNJIGE -->
 
             <TabItem Header="Knjige">
+
                 <DockPanel>
 
                     <!-- PAGINACIJA KNJIGA -->
 
                     <StackPanel DockPanel.Dock="Bottom"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Center"
-                    Margin="0,8">
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Margin="0,8">
 
                         <Button x:Name="PrethodnaKnjiga"
-                    Content="Prethodna"
-                    Width="90"
-                    Margin="5"
-                    Click="PrethodnaKnjiga_Click"
-                    IsEnabled="False"/>
+                                Content="Prethodna"
+                                Width="90"
+                                Margin="5"
+                                Click="PrethodnaKnjiga_Click"
+                                IsEnabled="False"/>
 
                         <TextBlock x:Name="StranaKnjiga"
-                       Text="Strana 1 / 1"
-                       VerticalAlignment="Center"
-                       Margin="10,0"/>
+                                   Text="Strana 1 / 1"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0"/>
 
                         <Button x:Name="SledecaKnjiga"
-                    Content="Sledeća"
-                    Width="90"
-                    Margin="5"
-                    Click="SledecaKnjiga_Click"
-                    IsEnabled="False"/>
+                                Content="Sledeća"
+                                Width="90"
+                                Margin="5"
+                                Click="SledecaKnjiga_Click"
+                                IsEnabled="False"/>
 
                     </StackPanel>
 
                     <!-- TABELA KNJIGA -->
 
                     <DataGrid x:Name="KnjigeGrid"
-                  ItemsSource="{Binding Knjige}"
-                  SelectedItem="{Binding IzabranaKnjiga, Mode=TwoWay}"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  SelectionMode="Single"
-                  CanUserAddRows="False"
-                  CanUserSortColumns="True"
-                  Sorting="KnjigeGrid_Sorting">
+                              ItemsSource="{Binding Knjige}"
+                              SelectedItem="{Binding IzabranaKnjiga,
+                                             Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserAddRows="False"
+                              CanUserSortColumns="True"
+                              Sorting="KnjigeGrid_Sorting">
 
                         <DataGrid.Columns>
 
-                            <DataGridTextColumn Header="ISBN"
-                                    Binding="{Binding ISBN}"
-                                    Width="*"/>
+                            <DataGridTextColumn
+                                Header="ISBN"
+                                Binding="{Binding ISBN}"
+                                Width="*"/>
 
-                            <DataGridTextColumn Header="Naziv"
-                                    Binding="{Binding Naziv}"
-                                    Width="2*"/>
+                            <DataGridTextColumn
+                                Header="Naziv"
+                                Binding="{Binding Naziv}"
+                                Width="2*"/>
 
-                            <DataGridTextColumn Header="Cena"
-                                    Binding="{Binding Cena}"
-                                    Width="*"/>
+                            <DataGridTextColumn
+                                Header="Cena"
+                                Binding="{Binding Cena}"
+                                Width="*"/>
 
-                            <DataGridTextColumn Header="Godina izdanja"
-                                    Binding="{Binding GodinaIzdanja}"
-                                    Width="*"/>
+                            <DataGridTextColumn
+                                Header="Godina izdanja"
+                                Binding="{Binding GodinaIzdanja}"
+                                Width="*"/>
 
-                            <DataGridTextColumn Header="Žanr"
-                                    Binding="{Binding Zanr}"
-                                    Width="*"/>
+                            <DataGridTextColumn
+                                Header="Žanr"
+                                Binding="{Binding Zanr}"
+                                Width="*"/>
 
                         </DataGrid.Columns>
 
                     </DataGrid>
 
                 </DockPanel>
+
             </TabItem>
+
         </TabControl>
 
     </DockPanel>
